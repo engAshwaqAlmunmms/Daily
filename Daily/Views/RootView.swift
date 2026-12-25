@@ -189,13 +189,14 @@ private struct BottomFade: View {
         LinearGradient(
             stops: [
                 .init(color: palette.background.opacity(0), location: 0),
-                .init(color: palette.background, location: 0.65)
+                .init(color: palette.background, location: 0.6)
             ],
             startPoint: .top,
             endPoint: .bottom
         )
-        .frame(height: 90)
-        .ignoresSafeArea(edges: .bottom)
+        .frame(height: 140)
+        // يمتد تحت الشريط حتى حافة الشاشة السفلية.
+        .padding(.bottom, -50)
         .allowsHitTesting(false)
     }
 }
