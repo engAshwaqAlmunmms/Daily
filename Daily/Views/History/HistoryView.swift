@@ -60,7 +60,8 @@ struct HistoryView: View {
     @ViewBuilder
     private func group(_ title: String, _ entries: [DayLog.Entry]) -> some View {
         if !entries.isEmpty {
-            Text("\(title) · \(text.number(entries.count))")
+            // verbatim: النص المركّب العادي يعزل أجزاءه فيُقرأ السطر من اليسار.
+            Text(verbatim: "\(title) · \(text.number(entries.count))")
                 .font(.label(15))
                 .foregroundStyle(palette.mutedInk)
                 .padding(.top, 8)
@@ -85,7 +86,7 @@ private struct WeekGridCard: View {
                     Text("إنتاجية الأسبوع")
                         .font(.heading(19))
                     if let first = week.first, let last = week.last {
-                        Text("\(text.shortDate(first.day)) – \(text.shortDate(last.day))")
+                        Text(text.range(first.day, last.day))
                             .font(.body(14))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -136,15 +137,15 @@ private struct WeekGridCard: View {
                     .font(isSelected ? .strong(12, relativeTo: .caption) : .body(12, relativeTo: .caption))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                    .padding(.vertical, 3)
                     .frame(maxWidth: .infinity)
+                    .frame(height: 24)
                     .overlay {
                         if isSelected { Capsule().strokeBorder(Palette.charcoal, lineWidth: 1.2) }
                     }
                     .padding(.top, 3)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 126)
+            .frame(height: 124)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

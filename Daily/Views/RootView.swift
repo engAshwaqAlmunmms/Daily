@@ -115,6 +115,7 @@ struct RootView: View {
             }
         }
         .padding(.bottom, 6)
+        .background(alignment: .bottom) { BottomFade() }
     }
 
     /// زر (+) يضيف إلى اليوم المعروض في التقويم، وإلى اليوم الحالي في بقية الشاشات.
@@ -177,6 +178,25 @@ private struct RootContent: View {
             case .settings: SettingsView(reminders: reminders)
             }
         }
+    }
+}
+
+/// يُخفي المحتوى تدريجياً خلف شريط التنقل حتى لا يظهر نص مقطوع أسفله.
+private struct BottomFade: View {
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        LinearGradient(
+            stops: [
+                .init(color: palette.background.opacity(0), location: 0),
+                .init(color: palette.background, location: 0.65)
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+        .frame(height: 90)
+        .ignoresSafeArea(edges: .bottom)
+        .allowsHitTesting(false)
     }
 }
 

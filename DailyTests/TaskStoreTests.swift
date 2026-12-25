@@ -185,6 +185,7 @@ final class TaskStoreTests: XCTestCase {
                 .padding(16)
                 .frame(width: width, height: height)
                 .background(background)
+                .environment(\.colorScheme, .dark)
                 .arabicEnvironment(ArabicText(digits: .arabic))
         )
         renderer.scale = 3

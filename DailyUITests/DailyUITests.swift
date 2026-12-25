@@ -22,6 +22,13 @@ final class DailyUITests: XCTestCase {
         add(attachment)
     }
 
+    /// النظام يحيط عنوان المهمة بمحارف اتجاه غير مرئية، فلا تصلح المطابقة الحرفية.
+    private func button(startingWith prefix: String, containing title: String) -> XCUIElement {
+        app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@", prefix, title)
+        ).firstMatch
+    }
+
     private func tab(_ name: String) -> XCUIElement { app.buttons["tab-\(name)"] }
 
     /// الرئيسية في أقصى اليمين والإعدادات في أقصى اليسار، في كل شاشة.
@@ -44,10 +51,10 @@ final class DailyUITests: XCTestCase {
         capture("02-editor")
         app.buttons["save"].tap()
 
-        let complete = app.buttons["إكمال قراءة كتاب"]
+        let complete = button(startingWith: "إكمال", containing: "قراءة كتاب")
         XCTAssertTrue(complete.waitForExistence(timeout: 5))
         complete.tap()
-        XCTAssertTrue(app.buttons["إلغاء إكمال قراءة كتاب"].waitForExistence(timeout: 5))
+        XCTAssertTrue(button(startingWith: "إلغاء إكمال", containing: "قراءة كتاب").waitForExistence(timeout: 5))
         capture("03-all-done")
     }
 

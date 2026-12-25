@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 struct HomeView: View {
     @Environment(\.palette) private var palette
@@ -73,7 +74,10 @@ struct HomeView: View {
     private var ordering: Binding<TaskOrdering> {
         Binding(
             get: { preferences.ordering },
-            set: { value in withAnimation(.snappy) { preferences.ordering = value } }
+            set: { value in
+                withAnimation(.snappy) { preferences.ordering = value }
+                WidgetCenter.shared.reloadAllTimelines()
+            }
         )
     }
 }

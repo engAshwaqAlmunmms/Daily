@@ -20,6 +20,8 @@ final class PresentationTests: XCTestCase {
     func testDatesAndTimes() {
         XCTAssertEqual(arabic.fullDate(day), "الجمعة، ٢٥ ديسمبر")
         XCTAssertEqual(western.fullDate(day), "الجمعة، 25 ديسمبر")
+        XCTAssertEqual(arabic.percent(28), "\u{200F}٢٨٪")
+        XCTAssertEqual(western.percent(28), "28%")
         XCTAssertEqual(arabic.time(minutes: 0), "١٢:٠٠ ص")
         XCTAssertEqual(western.time(minutes: 13 * 60 + 5), "1:05 م")
         XCTAssertEqual(arabic.relativeDate(day.adding(days: -1), today: day), "أمس")

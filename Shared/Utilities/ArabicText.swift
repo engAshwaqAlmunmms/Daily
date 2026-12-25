@@ -40,7 +40,8 @@ struct ArabicText: Sendable {
     }
 
     func percent(_ value: Int) -> String {
-        number(value) + (digits == .arabic ? "٪" : "%")
+        // علامة RLM تضع ٪ على يسار الرقم كما تُكتب بالعربية، حتى لو كان النص رقماً فقط.
+        digits == .arabic ? "\u{200F}\(number(value))٪" : "\(value)%"
     }
 
     // MARK: صيغ العدد
@@ -110,6 +111,11 @@ struct ArabicText: Sendable {
     /// ٢٥ ديسمبر
     func shortDate(_ day: DayKey) -> String {
         "\(number(day.day)) \(Self.months[day.month - 1])"
+    }
+
+    /// ٢٠ ديسمبر – ٢٦ ديسمبر
+    func range(_ first: DayKey, _ last: DayKey) -> String {
+        "\u{200F}\(shortDate(first)) – \(shortDate(last))"
     }
 
     /// الجمعة، ٢٥ ديسمبر

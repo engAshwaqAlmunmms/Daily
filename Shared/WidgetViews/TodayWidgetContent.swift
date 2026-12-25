@@ -127,7 +127,6 @@ struct MediumWidgetView: View {
 struct LargeWidgetView: View {
     var data: TodayWidgetData
     private let theme = WidgetTheme.charcoal
-    private let limit = 6
 
     var body: some View {
         let log = data.log
@@ -144,15 +143,19 @@ struct LargeWidgetView: View {
                 AddLink()
             }
             if log.isEmpty || data.isUnavailable {
-                Spacer(minLength: 0)
+                SeamThread(color: Palette.lemon)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(\.layoutDirection, .leftToRight)
+                    .padding(.horizontal, -16)
                 WidgetMessage(data: data, theme: theme)
             } else {
                 WidgetProgress(log: log, text: data.text, theme: theme)
-                WidgetTaskList(entries: Array(log.entries.prefix(limit)), data: data, theme: theme)
-                if log.total > limit {
-                    Text("و\(data.text.tasks(log.total - limit)) في التطبيق")
-                        .font(.body(13))
-                        .foregroundStyle(theme.muted)
+                // ارتفاع الـ Widget الكبير يختلف بين الأجهزة، فيُعرض أكبر عدد يتسع.
+                ViewThatFits(in: .vertical) {
+                    list(log, limit: 7)
+                    list(log, limit: 6)
+                    list(log, limit: 5)
+                    list(log, limit: 4)
                 }
                 Spacer(minLength: 0)
             }
@@ -160,12 +163,25 @@ struct LargeWidgetView: View {
         .foregroundStyle(theme.ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
+
+    private func list(_ log: DayLog, limit: Int) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            WidgetTaskList(entries: Array(log.entries.prefix(limit)), data: data, theme: theme, isCompact: true)
+            if log.total > limit {
+                Text("و\(data.text.tasks(log.total - limit)) في التطبيق")
+                    .font(.body(13))
+                    .foregroundStyle(theme.muted)
+            }
+        }
+    }
 }
 
 private struct WidgetTaskList: View {
     var entries: [DayLog.Entry]
     var data: TodayWidgetData
     var theme: WidgetTheme
+    /// الوقت وعلامة الترحيل في السطر نفسه بدل سطر ثانٍ.
+    var isCompact = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
@@ -181,12 +197,16 @@ private struct WidgetTaskList: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(entry.isCompleted ? "إلغاء إكمال \(entry.task.title)" : "إكمال \(entry.task.title)")
 
-                    VStack(alignment: .leading, spacing: 0) {
+                    let layout = isCompact
+                        ? AnyLayout(HStackLayout(spacing: 8))
+                        : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                    layout {
                         Text(entry.task.title)
                             .font(.strong(15))
                             .strikethrough(entry.isCompleted)
                             .foregroundStyle(entry.isCompleted ? theme.muted : theme.ink)
                             .lineLimit(1)
+                        if isCompact { Spacer(minLength: 0) }
                         if let caption = caption(entry) {
                             Text(caption)
                                 .font(.body(12))
@@ -196,7 +216,7 @@ private struct WidgetTaskList: View {
                     }
                     Spacer(minLength: 0)
                 }
-                .frame(minHeight: 32)
+                .frame(minHeight: isCompact ? 26 : 32)
             }
         }
     }
@@ -343,7 +363,7 @@ struct InlineLockView: View {
         } else if log.isAllDone {
             Text("يوم مكتمل")
         } else {
-            Text("\(data.text.remaining(log.remaining.count)) · \(data.text.percent(log.percent))")
+            Text(verbatim: "\(data.text.remaining(log.remaining.count)) · \(data.text.percent(log.percent))")
         }
     }
 }
