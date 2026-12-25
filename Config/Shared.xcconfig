@@ -1,0 +1,5 @@
+// غيّر هذه القيم الثلاث فقط عند استخدام حساب مطوّر آخر.
+// يجب أن يكون APP_BUNDLE_ID فريداً على مستوى App Store.
+APP_BUNDLE_ID = com.engashwaq.daily
+APP_GROUP_ID = group.com.engashwaq.daily
+DEVELOPMENT_TEAM =
