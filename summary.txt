@@ -1,0 +1,63 @@
+	 Executed 12 tests, with 0 failures (0 unexpected) in 4.237 (4.267) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.110 (0.119) seconds
+	 Executed 31 tests, with 0 failures (0 unexpected) in 5.386 (5.574) seconds
+	 Executed 31 tests, with 0 failures (0 unexpected) in 5.386 (5.575) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.427) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.428) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.429) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.038 (1.186) seconds
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME DailyUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.engashwaq.daily.uitests.xctrunner --macro-expansion TESTPRODUCTNAME DailyUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.engashwaq.daily.uitests --copy-value UIDeviceFamily /Users/runner/Library/Developer/Xcode/DerivedData/Daily-appxwjjhehyqsqgfskvbdzvyrhpa/Build/Products/Debug-iphonesimulator/DailyUITests-Runner.app/PlugIns/DailyUITests.xctest/Info.plist --outdir /Users/runner/Library/Developer/Xcode/DerivedData/Daily-appxwjjhehyqsqgfskvbdzvyrhpa/Build/Products/Debug-iphonesimulator/DailyUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+** TEST SUCCEEDED **
+2026-12-25 18:12:18.207 appintentsmetadataprocessor[2430:10699] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+Test Case '-[DailyTests.DayRolloverTests testArchivedTaskStaysInOldDaysOnly]' passed (0.028 seconds).
+Test Case '-[DailyTests.DayRolloverTests testCompletedAndFutureTasksStayPut]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testDailyOpeningMatchesAbsence]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testDateMovingBackwardsUndoesCarryOver]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testDayBoundaryIsExactlyMidnight]' passed (0.002 seconds).
+Test Case '-[DailyTests.DayRolloverTests testDayMathAcrossDaylightSavingAndYearEnd]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testKeepsOriginalDateAndStampsCarryDate]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testRollingTwiceChangesNothing]' passed (0.002 seconds).
+Test Case '-[DailyTests.DayRolloverTests testSameInstantFallsOnDifferentDaysAcrossTimeZones]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testSpecExampleMondayToTuesday]' passed (0.071 seconds).
+Test Case '-[DailyTests.DayRolloverTests testThreeDaysAwayMakesOneCarryOverAndFillsHistory]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testUncompletingAnOldTaskBringsItToToday]' passed (0.001 seconds).
+Test Case '-[DailyTests.DayRolloverTests testWidgetTimelineHasNextDayReadyAtMidnight]' passed (0.001 seconds).
+Test Case '-[DailyTests.PresentationTests testArabicPlurals]' passed (0.003 seconds).
+Test Case '-[DailyTests.PresentationTests testDatesAndTimes]' passed (0.001 seconds).
+Test Case '-[DailyTests.PresentationTests testEmptyDayCopy]' passed (0.001 seconds).
+Test Case '-[DailyTests.PresentationTests testOrderingByTimeThenPriority]' passed (0.000 seconds).
+Test Case '-[DailyTests.PresentationTests testPercentReachesHundredOnlyWhenAllDone]' passed (0.002 seconds).
+Test Case '-[DailyTests.PresentationTests testReminderPlanSkipsPastAndCompleted]' passed (1.031 seconds).
+Test Case '-[DailyTests.TaskStoreTests testAddAndCompleteReloadsWidget]' passed (0.032 seconds).
+Test Case '-[DailyTests.TaskStoreTests testAppAndWidgetRollingTogetherDoNotDuplicate]' passed (0.012 seconds).
+Test Case '-[DailyTests.TaskStoreTests testAppIsArabicAndRightToLeft]' passed (0.010 seconds).
+Test Case '-[DailyTests.TaskStoreTests testCompletionFromWidgetAppearsInApp]' passed (0.015 seconds).
+Test Case '-[DailyTests.TaskStoreTests testDataSurvivesRelaunch]' passed (0.022 seconds).
+Test Case '-[DailyTests.TaskStoreTests testDeletingCarriedTaskKeepsHistoryAndUndoRestoresIt]' passed (0.021 seconds).
+Test Case '-[DailyTests.TaskStoreTests testDeletingFreshTaskRemovesItCompletely]' passed (0.010 seconds).
+Test Case '-[DailyTests.TaskStoreTests testManualOrder]' passed (0.015 seconds).
+Test Case '-[DailyTests.TaskStoreTests testModelExposesRequiredFields]' passed (0.039 seconds).
+Test Case '-[DailyTests.TaskStoreTests testRenderWidgets]' passed (4.036 seconds).
+Test Case '-[DailyTests.TaskStoreTests testReopeningAfterDaysCarriesOnceWithoutDuplicates]' passed (0.015 seconds).
+Test Case '-[DailyTests.TaskStoreTests testReschedulingKeepsOriginalDateOnlyAfterCarryOver]' passed (0.011 seconds).
+Test Case '-[DailyUITests.DailyUITests testCarriedTaskShowsItsJourney]' passed (12.131 seconds).
+Test Case '-[DailyUITests.DailyUITests testEmptyDayThenAddThenComplete]' passed (27.601 seconds).
+Test Case '-[DailyUITests.DailyUITests testEveryScreenIsRightToLeft]' passed (18.549 seconds).
+Test Case '-[DailyUITests.DailyUITests testLightMode]' passed (13.145 seconds).
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'DailyUITests' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Daily' from project 'Daily')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'DailyUITests' from project 'Daily')

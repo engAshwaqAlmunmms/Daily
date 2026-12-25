@@ -1,0 +1,60 @@
+    t =    15.66s     Wait for com.engashwaq.daily to idle
+    t =    15.66s     Find the "tab-settings" Button
+    t =    15.78s     Check for interrupting elements affecting "tab-settings" Button
+    t =    15.88s     Synthesize event
+    t =    16.23s     Wait for com.engashwaq.daily to idle
+    t =    16.23s Find the "tab-home" Button
+    t =    16.28s Find the "add-task" Button
+    t =    16.38s Find the "add-task" Button
+    t =    16.45s Find the "tab-settings" Button
+    t =    18.12s Find the Target Application 'com.engashwaq.daily'
+    t =    18.32s Added attachment named '1-settings'
+    t =    18.32s Tear Down
+Test Case '-[DailyUITests.DailyUITests testEveryScreenIsRightToLeft]' passed (18.549 seconds).
+Test Case '-[DailyUITests.DailyUITests testLightMode]' started.
+    t =     0.00s Start Test at 2026-12-25 18:19:01.298
+    t =     0.03s Set Up
+    t =     0.03s Open com.engashwaq.daily
+    t =     0.03s     Launch com.engashwaq.daily
+    t =     0.03s         Terminate com.engashwaq.daily:14267
+    t =     1.76s         Setting up automation session
+    t =     3.89s         Wait for com.engashwaq.daily to idle
+    t =     5.36s Waiting 20.0s for "tab-home" Button to exist
+    t =     6.38s     Checking `Expect predicate `existsNoRetry == 1` for object "tab-home" Button`
+    t =     6.38s         Checking existence of `"tab-home" Button`
+    t =     8.13s Find the Target Application 'com.engashwaq.daily'
+    t =     8.32s Added attachment named '30-light-home'
+    t =     8.32s Tap "tab-history" Button
+    t =     8.32s     Wait for com.engashwaq.daily to idle
+    t =     8.32s     Find the "tab-history" Button
+    t =     8.40s     Check for interrupting elements affecting "tab-history" Button
+    t =     8.44s     Synthesize event
+    t =     8.77s     Wait for com.engashwaq.daily to idle
+    t =    10.42s Find the Target Application 'com.engashwaq.daily'
+    t =    10.65s Added attachment named '31-light-history'
+    t =    10.65s Tap "tab-calendar" Button
+    t =    10.65s     Wait for com.engashwaq.daily to idle
+    t =    10.65s     Find the "tab-calendar" Button
+    t =    10.74s     Check for interrupting elements affecting "tab-calendar" Button
+    t =    10.79s     Synthesize event
+    t =    11.11s     Wait for com.engashwaq.daily to idle
+    t =    12.72s Find the Target Application 'com.engashwaq.daily'
+    t =    12.90s Added attachment named '32-light-calendar'
+    t =    12.90s Tear Down
+Test Case '-[DailyUITests.DailyUITests testLightMode]' passed (13.145 seconds).
+Test Suite 'DailyUITests' passed at 2026-12-25 18:19:14.443.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.427) seconds
+Test Suite 'DailyUITests.xctest' passed at 2026-12-25 18:19:14.443.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.428) seconds
+Test Suite 'All tests' passed at 2026-12-25 18:19:14.444.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 71.425 (71.429) seconds
+2026-12-25 18:19:15.571 xcodebuild[1345:7175] [MT] IDETestOperationsObserverDebug: 417.275 elapsed -- Testing started completed.
+2026-12-25 18:19:15.572 xcodebuild[1345:7175] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 18:19:15.572 xcodebuild[1345:7175] [MT] IDETestOperationsObserverDebug: 417.275 sec, +417.275 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Daily/Daily/R.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
