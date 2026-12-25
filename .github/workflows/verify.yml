@@ -1,0 +1,29 @@
+name: verify (temporary)
+on:
+  push:
+    branches: [ci/verify]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          xcodebuild -version | tee out/version.txt
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          print([x['udid'] for k in sorted(d) if 'iOS-18' in k for x in d[k] if x['name'].startswith('iPhone 16')][-1])")
+          xcodebuild test -project Daily.xcodeproj -scheme Daily -destination "id=$ID" -resultBundlePath R.xcresult CODE_SIGNING_ALLOWED=NO > full.log 2>&1
+          echo "exit $?" > out/status.txt
+          grep -E "error:|warning:|Test Case.*(passed|failed)|BUILD|TEST|Executed" full.log | sort -u | head -200 > out/summary.txt
+          tail -60 full.log > out/tail.txt
+          xcrun xcresulttool export attachments --path R.xcresult --output-path out/shots || true
+          xcodebuild build -project Daily.xcodeproj -scheme Daily -configuration Release -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO -quiet > rel.log 2>&1; echo "release exit $?" >> out/status.txt
+          grep -E "error:|warning:" rel.log | sort -u | head -40 > out/release.txt
+          cd out && git init -q && git checkout -q -b ci/results && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/results
+        shell: bash {0}
